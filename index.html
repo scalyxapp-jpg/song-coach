@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Song Coach — practise speaking &amp; singing with feedback</title>
+    <meta
+      name="description"
+      content="Record a phrase or a melody in your browser. Pollinations transcribes your speech and coaches your delivery; your pitch contour is analysed locally."
+    />
+    <meta property="og:title" content="Song Coach" />
+    <meta
+      property="og:description"
+      content="Practise speaking or singing in the browser and get feedback powered by Pollinations."
+    />
+    <meta name="theme-color" content="#0a0d14" />
+    <link rel="preconnect" href="https://gen.pollinations.ai" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i
+        ></span>
+        <div>
+          <h1>Song Coach</h1>
+          <p>Speak it. Sing it. Hear what to fix.</p>
+        </div>
+      </div>
+      <div class="connect-slot">
+        <button type="button" class="primary" id="connect-button">
+          Connect with Pollinations
+        </button>
+        <p class="key-state" id="key-state" aria-live="polite">
+          Connect with Pollinations to pay for each review from your own Pollen.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <div class="mode-switch" role="tablist" aria-label="Practice mode">
+        <button
+          class="mode active"
+          id="mode-speaking"
+          role="tab"
+          aria-selected="true"
+          data-mode="speaking"
+        >
+          <span class="mode-icon" aria-hidden="true">”</span>
+          Speaking practice
+        </button>
+        <button
+          class="mode"
+          id="mode-singing"
+          role="tab"
+          aria-selected="false"
+          data-mode="singing"
+        >
+          <span class="mode-icon" aria-hidden="true">♪</span>
+          Singing practice
+        </button>
+      </div>
+
+      <div class="workbench">
+        <section class="panel control-panel" aria-labelledby="practice-title">
+          <div class="panel-head">
+            <span class="step">01</span>
+            <h2 id="practice-title">Choose your target</h2>
+          </div>
+
+          <div id="speaking-target">
+            <label class="field-label" for="phrase-select"
+              >Phrase to practise</label
+            >
+            <select id="phrase-select"></select>
+            <blockquote id="target-text"></blockquote>
+            <p class="hint">Read it aloud, clearly and at a natural pace.</p>
+          </div>
+
+          <div id="singing-target" hidden>
+            <p class="field-label">Melody to sing</p>
+            <div class="notes" id="note-list"></div>
+            <p class="hint">
+              Hum or sing the shape: up, up, up, then back down to the start.
+              Any starting key works — the contour is what counts.
+            </p>
+          </div>
+
+          <div class="recorder">
+            <div class="panel-head compact">
+              <span class="step">02</span>
+              <h2>Record</h2>
+              <span class="timer" id="timer">0:00</span>
+            </div>
+            <button class="record-button" id="record-button" type="button">
+              <span class="mic" aria-hidden="true"></span>
+              <span id="record-label">Start recording</span>
+            </button>
+            <div class="meter" aria-hidden="true">
+              <span id="meter-fill"></span>
+            </div>
+            <p class="status" id="record-status" aria-live="polite">
+              Your microphone audio is recorded locally and sent only when you
+              ask for feedback.
+            </p>
+            <p class="error" id="mic-error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="feedback-title">
+          <div class="panel-head">
+            <span class="step">03</span>
+            <h2 id="feedback-title">Your feedback</h2>
+            <span class="demo-badge" id="demo-badge" hidden>DEMO PREVIEW</span>
+          </div>
+
+          <div class="score-card" id="score-card" hidden>
+            <div class="score-number">
+              <strong id="score-value">0</strong><span>/ 100</span>
+            </div>
+            <div class="score-copy">
+              <p class="score-label" id="score-label">Ready when you are</p>
+              <div class="score-track"><span id="score-bar"></span></div>
+            </div>
+          </div>
+
+          <div id="speaking-result">
+            <div class="result-block" id="transcript-block" hidden>
+              <p class="block-label">What Pollinations heard</p>
+              <p class="heard" id="heard-text"></p>
+              <div class="word-chips" id="word-chips"></div>
+              <p class="detail" id="missing-detail"></p>
+            </div>
+          </div>
+
+          <div id="singing-result" hidden>
+            <div class="result-block" id="pitch-block" hidden>
+              <p class="block-label">Target (teal) vs. your contour (amber)</p>
+              <canvas
+                id="pitch-chart"
+                width="640"
+                height="180"
+                role="img"
+                aria-label="Pitch contour chart"
+              ></canvas>
+              <p class="detail" id="pitch-stats"></p>
+            </div>
+          </div>
+
+          <div class="coach-block" id="coach-block" hidden>
+            <p class="block-label">Coach note</p>
+            <p class="coach-text" id="coach-text"></p>
+          </div>
+
+          <p class="empty-state" id="empty-state">
+            Make a recording to see your transcript, word-by-word score and a
+            short coaching note.
+          </p>
+          <p class="status" id="feedback-status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="how">
+        <h2>How it works</h2>
+        <div class="how-grid">
+          <p>
+            <b>Speak</b> — a target phrase, your microphone, Whisper
+            transcription, then word-level scoring.
+          </p>
+          <p>
+            <b>Sing</b> — your pitch is tracked in the browser with a Web Audio
+            analyser and compared with the melody shape.
+          </p>
+          <p>
+            <b>Coaching</b> — a Pollinations text model turns the measurements
+            into one useful tip.
+          </p>
+          <p>
+            <b>Your key</b> — Pollinations Pay connects you directly; no key or
+            account is stored by this app.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a
+        href="https://pollinations.ai/?ref=badge"
+        target="_blank"
+        rel="noopener"
+      >
+        <img
+          src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+          alt="Made with pollinations.ai"
+          height="28"
+        />
+      </a>
+      <p>
+        Frontend only · microphone audio leaves your device only for the
+        feedback you request.
+      </p>
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

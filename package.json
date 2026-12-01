@@ -1,0 +1,10 @@
+{
+  "name": "song-coach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Practise speaking or singing and get feedback from Pollinations models, paid from your own Pollen.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
