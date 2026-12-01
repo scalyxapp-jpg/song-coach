@@ -97,9 +97,26 @@ footer {
   justify-items: end;
   gap: 6px;
 }
-.connect-slot polli-connect {
-  display: block;
-  min-height: 38px;
+.connect-slot .primary {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 16px;
+  background: var(--teal);
+  color: #06201c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+}
+.connect-slot .primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.connect-slot .primary:disabled {
+  opacity: 0.55;
+  cursor: wait;
 }
 .key-state {
   margin: 0;
